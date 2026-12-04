@@ -108,6 +108,7 @@
         <groupId>io.camunda.connector</groupId>
         <artifactId>element-template-generator-maven-plugin</artifactId>
         <configuration>
+          <outputDirectory>${project.parent.basedir}/element-templates</outputDirectory>
           <connectors>
             <connector>
               <connectorClass>io.camunda.community.connector.script.ScriptConnector</connectorClass>

@@ -65,6 +65,17 @@ jobs:
         asset_path: ${{ steps.release.outputs.artifacts_archive_path }}
         asset_name: script-connector.zip
         asset_content_type: application/zip
+    - if: github.event.release
+      name: Attach the shaded connector jar to the GitHub Release (Release only)
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG_NAME: ${{ github.event.release.tag_name }}
+      with:
+        upload_url: ${{ github.event.release.upload_url }}
+        asset_path: connector/target/script-connector-${{ github.event.release.tag_name }}-shaded.jar
+        asset_name: script-connector-${{ github.event.release.tag_name }}-shaded.jar
+        asset_content_type: application/java-archive
     - name: Publish Unit Test Results
       id: publish
       uses: EnricoMi/publish-unit-test-result-action@v2
