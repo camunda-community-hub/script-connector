@@ -13,7 +13,7 @@ A connector to evaluate scripts (i.e. script tasks) that are not written in FEEL
 
 ### Connector
 
-The connector provides an [element template](./connector/element-templates/script-connector.json) that can be used to configure it.
+The connector provides an [element template](./element-templates/script-connector.json) that can be used to configure it.
 
 ### Script languages
 
