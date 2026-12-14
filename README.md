@@ -31,7 +31,10 @@ To register custom file extensions, you can use the [`LanguageProviderExtension`
 
 ### Script context and result
 
-A script can only access the variables that you pass to it through the `context` input. `context` is a FEEL expression that must evaluate to a context, such as `={order: order, customer: customer}`. Each entry is available in the script as a variable with the same name. Process variables that are not listed in `context` are not available to the script.
+Pass the variables that a script needs through the `context` input. `context` is a FEEL expression that must evaluate to a context, such as `={order: order, customer: customer}`. Each entry is bound in the script as a variable with the same name. The connector does not bind other process variables.
+
+> [!WARNING]
+> Bindings are not isolated between jobs for languages that run on a JSR-223 script engine. The connector caches one engine per language and worker thread, and adds each job's `context` entries to that engine's bindings without removing the entries of earlier jobs. Global variables that a script sets can also stay in the bindings. A script can therefore see a variable from an earlier job on the same thread, even when the current `context` does not include it. Always pass every variable that a script reads, and don't rely on a variable being absent.
 
 The script result is the value of its last expression. Use the `resultVariable` or `resultExpression` field of the element template to write it to the process. Groovy maps and lists, and JavaScript objects and arrays, become JSON objects and arrays.
 
